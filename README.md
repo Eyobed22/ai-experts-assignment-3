@@ -1,64 +1,92 @@
 # AI Experts Assignment (Python)
 
-This assignment evaluates your ability to:
+This repository contains the implementation and automated tests for the **AI Experts Python Assignment**. The project can be executed locally using a Python virtual environment or within a Docker container.
 
-- set up a small Python project to run reliably (locally + in Docker),
-- pin dependencies for reproducible installs,
-- write focused tests to reproduce a bug,
-- implement a minimal, reviewable fix.
+---
 
-## What you will do
+## Project Structure
 
-### 1) Dockerfile (required)
+```
+.
+├── app/               # Application source code
+├── tests/             # Test suite
+├── Dockerfile         # Docker configuration
+├── requirements.txt   # Python dependencies
+├── README.md
+└── EXPLANATION.md     # Implementation explanation
+```
 
-Create a `Dockerfile` so the project can run the test suite in a non-interactive, CI-style environment.
+---
 
-Requirements:
+## Running Tests Locally
 
-- requirements.txt exists and is used during build (pip install -r requirements.txt)
-- pytest must be included/pinned in requirements.txt
-- The image must run tests by default (use: `CMD ["python", "-m", "pytest", "-v"]`).
-- The build must install dependencies from `requirements.txt`.
+Follow the steps below to set up a Python virtual environment and run the tests.
 
-### 2) requirements.txt (required)
+### 1. Create a Virtual Environment
 
-Create a `requirements.txt` with pinned versions, using this format:
+From the repository root directory:
 
-- `package==x.y.z`
+```bash
+python -m venv .venv
+```
 
-### 3) README updates (required)
+### 2. Activate the Virtual Environment
 
-Update this README to include:
+**Windows (CMD):**
 
-- how to run the tests locally,
-- how to build and run tests with Docker.
+```cmd
+.venv\Scripts\activate
+```
 
-### 4) Find + fix a bug (required)
+**macOS / Linux / Git Bash:**
 
-There is a bug somewhere in this repository.
+```bash
+source .venv/bin/activate
+```
 
-Your tasks:
+### 3. Upgrade pip
 
-- Identify the bug.
-- Apply the smallest possible fix to make the tests pass.
-- Keep the change minimal and reviewable (no refactors).
+```bash
+pip install --upgrade pip
+```
 
-## Constraints
+### 4. Install Dependencies
 
-- Keep changes minimal and reviewable.
-- Do not refactor unrelated code.
-- Do not introduce extra tooling unless required.
-- You may add tests and the smallest code change needed to fix the bug.
+```bash
+pip install -r requirements.txt
+```
 
-### 5) EXPLANATION.md (required)
+### 5. Run Tests
 
-Create `EXPLANATION.md` (max 250 words) containing:
+```bash
+python -m pytest -v
+```
 
-- **What was the bug?**
-- **Why did it happen?**
-- **Why does your fix solve it?**
-- **One realistic case / edge case your tests still don’t cover**
+---
 
-## Submission
+## Running Tests with Docker
 
-- Submit a public GitHub repository URL containing your solution to the Google form link provided.
+You can also run the project inside a Docker container to ensure a consistent execution environment.
+
+### 1. Build the Docker Image
+
+From the repository root directory:
+
+```bash
+docker build -t ai-experts-assignment-3 .
+```
+
+### 2. Run the Container
+
+```bash
+docker run --rm ai-experts-assignment-3
+```
+
+The container will automatically execute the test suite.
+
+---
+
+## Requirements
+
+- Python 3.9 or later
+- Docker (optional, for containerized execution)
